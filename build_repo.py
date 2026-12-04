@@ -20,7 +20,7 @@ import sys
 import zipfile
 import xml.etree.ElementTree as ET
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 INBOX = os.path.join(HERE, "νέα")
 REPO = os.path.join(HERE, "repo")
@@ -79,6 +79,8 @@ def build_index():
     parts = []
     for aid in sorted(os.listdir(ZIPS)):
         d = os.path.join(ZIPS, aid)
+        if not os.path.isdir(d):
+            continue   # 1.0.1: σκόρπιο αρχείο στο repo/zips (π.χ. zip ανεβασμένο έξω από τον φάκελό του) — όχι σφάλμα
         zips = [f for f in os.listdir(d) if f.startswith(aid + "-") and f.endswith(".zip")]
         if not zips:
             continue
